@@ -3,11 +3,24 @@
     "hpc": "/QRISdata/Q5947/noaa",
     "local": "/Users/uqkbairo/MODRRAP/noaa"
   },
+  "projection_roots": {
+    "hpc": "/QRISdata/Q5947/sst_projections",
+    "local": "/Users/uqkbairo/MODRRAP/sst_projections"
+  },
   "server": {
     "host": "ftp.star.nesdis.noaa.gov",
     "base": "/pub/socd/mecb/crw/data/5km/v3.1_op"
   },
   "regions": {
-    "gbr": {"lon": [141.5, 154.5], "lat": [-25.5, -9.5]}
+    "gbr": {
+      "lon": [
+        141.5,
+        154.5
+      ],
+      "lat": [
+        -25.5,
+        -9.5
+      ]
+    }
   }
 }

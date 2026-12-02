@@ -13,3 +13,4 @@ dependencies:
   - numpy>=1.20
   - netcdf4>=1.5
   - pyarrow>=12.0
+  - scipy>=1.5

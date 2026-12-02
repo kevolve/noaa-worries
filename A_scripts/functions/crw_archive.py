@@ -62,10 +62,10 @@ def _vtuple(v):
     return tuple(int(x) for x in re.findall(r"\d+", v)[:3])
 
 
-def check_packages(verbose=False):
+def check_packages(verbose=False, extra=None):
     """Return True when every required package imports at a usable version."""
     ok = True
-    for name, minv in REQUIRED.items():
+    for name, minv in {**REQUIRED, **(extra or {})}.items():
         try:
             ver = getattr(importlib.import_module(name), "__version__", "0")
             good = _vtuple(ver) >= _vtuple(minv)
@@ -78,8 +78,8 @@ def check_packages(verbose=False):
     return ok
 
 
-def require_packages():
-    if check_packages():
+def require_packages(extra=None):
+    if check_packages(extra=extra):
         return
     req = SCRIPT_DIR / "requirements.txt"
     sys.exit(
@@ -87,6 +87,8 @@ def require_packages():
         f"  Interpreter: {sys.executable}\n"
         "  Fix: load/activate the intended Python environment, then run\n"
         f"       {sys.executable} -m pip install --user -r {req}\n"
+        + (f"       {sys.executable} -m pip install --user "
+           + " ".join(extra) + "\n" if extra else "")
     )
 
 

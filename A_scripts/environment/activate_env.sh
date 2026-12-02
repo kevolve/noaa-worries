@@ -59,13 +59,13 @@ crw_check_packages() {
   fi
 
   if command -v python3 >/dev/null 2>&1; then
-    missing_py="$(python3 -c 'import importlib.util as u; print(" ".join(m for m in ("numpy","netCDF4","pyarrow") if u.find_spec(m) is None))' 2>/dev/null)"
+    missing_py="$(python3 -c 'import importlib.util as u; print(" ".join(m for m in ("numpy","netCDF4","pyarrow","scipy") if u.find_spec(m) is None))' 2>/dev/null)"
   else
     missing_py="python3"
   fi
 
   if command -v Rscript >/dev/null 2>&1; then
-    missing_r="$(Rscript --no-init-file --no-site-file -e 'p <- c("arrow","dplyr","jsonlite","tibble","ggplot2"); cat(paste(p[!vapply(p, requireNamespace, logical(1), quietly = TRUE)], collapse = " "))' 2>/dev/null)"
+    missing_r="$(Rscript --no-init-file --no-site-file -e 'p <- c("arrow","dplyr","tidyr","jsonlite","tibble","ggplot2"); cat(paste(p[!vapply(p, requireNamespace, logical(1), quietly = TRUE)], collapse = " "))' 2>/dev/null)"
   else
     missing_r="Rscript"
   fi
